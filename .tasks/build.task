@@ -1,0 +1,4 @@
+description: Deliver the settings library for the current host.
+requires: [{kind: task, value: _/dotnet/publish}]
+steps:
+  - run: _/dotnet/publish

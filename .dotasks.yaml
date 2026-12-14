@@ -1,0 +1,6 @@
+version: 1
+name: Weekend.PowerCode
+description: Reusable .NET settings support
+settings:
+  solution: Weekend.PowerCode.slnx
+  project: src/Weekend.PowerCode.Settings/Weekend.PowerCode.Settings.csproj

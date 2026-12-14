@@ -1,0 +1,14 @@
+bin/
+obj/
+artifacts/
+TestResults/
+.vs/
+.idea/
+*.user
+*.log
+*.pfx
+*.key
+*.pem
+*.local.*
+.env*
+worktrees/

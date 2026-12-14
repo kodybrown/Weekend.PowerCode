@@ -1,0 +1,5 @@
+description: Format the library and tests.
+steps:
+  - exec:
+      executable: dotnet
+      arguments: [format, {setting: solution}]

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+    <Version>0.1.0</Version>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    <PathMap>$([MSBuild]::NormalizeDirectory('$(BaseIntermediateOutputPath)'))=/_build/,$(MSBuildProjectDirectory)=/src/</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" Version="18.1.0" />
+  </ItemGroup>
+  <Target Name="DeliverSettings" AfterTargets="Publish" Condition="'$(RuntimeIdentifier)' != ''">
+    <PropertyGroup>
+      <PlatformName>$(RuntimeIdentifier.Replace('win-', 'windows-').Replace('osx-', 'macos-'))</PlatformName>
+      <DeliveryDir>$(MSBuildProjectDirectory)/../../artifacts/releases/$(PlatformName)/</DeliveryDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <Distribution Include="@(ResolvedFileToPublish)" Condition="'%(Extension)' != '.pdb'" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Distribution->'$(PublishDir)%(RelativePath)')"
+          DestinationFiles="@(Distribution->'$(DeliveryDir)%(RelativePath)')" />
+    <Message Importance="high" Text="Delivered settings library to $(DeliveryDir)" />
+  </Target>
+</Project>

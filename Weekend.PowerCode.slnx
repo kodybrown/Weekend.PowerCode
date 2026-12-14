@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Weekend.PowerCode.Settings/Weekend.PowerCode.Settings.csproj" />
+  <Project Path="tests/Settings.Tests/Settings.Tests.csproj" />
+</Solution>

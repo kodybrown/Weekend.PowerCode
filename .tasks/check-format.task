@@ -1,0 +1,5 @@
+description: Verify formatting of maintained library and test code.
+steps:
+  - exec:
+      executable: dotnet
+      arguments: [format, {setting: solution}, --verify-no-changes]
